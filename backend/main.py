@@ -6,7 +6,7 @@ from psycopg.types.json import Jsonb
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 load_dotenv()
 DSN = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/rumphihospitalsite")
@@ -48,9 +48,9 @@ def classify(u, c):
 
 class Criteria(BaseModel):
     district: str = "Rumphi"
-    road_max_km: float
-    facility_min_km: float
-    water_min_km: float
+    road_max_km: float = Field(gt=0, le=100)
+    facility_min_km: float = Field(ge=0, le=100)
+    water_min_km: float = Field(ge=0, le=100)
 
 @app.get("/api/v1/health")
 def health():

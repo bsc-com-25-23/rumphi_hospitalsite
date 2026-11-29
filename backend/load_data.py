@@ -16,5 +16,10 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as con:
         con.execute(f"INSERT INTO rumphi_facilities(name,geom) VALUES (%s,{G})", (f["properties"]["name"], json.dumps(f["geometry"])))
     for f in feats("boundary.geojson"):
         con.execute(f"INSERT INTO rumphi_boundary(name,geom) VALUES (%s,ST_Multi({G}))", (f["properties"]["name"], json.dumps(f["geometry"])))
-    n = con.execute("SELECT count(*) FROM rumphi_units").fetchone()[0]
-print(f"Loaded {n} land units, facilities and the Rumphi boundary.")
+    units_count = con.execute("SELECT count(*) FROM rumphi_units").fetchone()[0]
+    facilities_count = con.execute("SELECT count(*) FROM rumphi_facilities").fetchone()[0]
+    boundary_count = con.execute("SELECT count(*) FROM rumphi_boundary").fetchone()[0]
+print(f"Successfully loaded:")
+print(f"- Land units: {units_count}")
+print(f"- Health facilities: {facilities_count}")
+print(f"- District boundaries: {boundary_count}")

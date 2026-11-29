@@ -25,6 +25,9 @@ CREATE TABLE IF NOT EXISTS rumphi_boundary (
   geom geometry(MultiPolygon, 4326) NOT NULL
 );
 
+CREATE INDEX IF NOT EXISTS rumphi_boundary_geom_idx
+ON rumphi_boundary USING GIST (geom);
+
 CREATE TABLE IF NOT EXISTS rumphi_analyses (
   id TEXT PRIMARY KEY,
   criteria JSONB NOT NULL,
